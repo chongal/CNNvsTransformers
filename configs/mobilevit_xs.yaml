@@ -1,0 +1,19 @@
+# MobileViT-XS -- identification only.
+#
+# This file deliberately contains NO hyperparameters. The whole protocol
+# lives in configs/base.yaml and is shared by all six architectures
+# (Sections 2.6 and 2.9); main.py raises an error if a hyperparameter
+# appears here, so the claim in the manuscript cannot silently stop being
+# true. Architecture-defining choices -- ViT patch size, ConvMixer width,
+# depth, patch size and kernel size -- live in models.py, because they are
+# part of what the architecture is rather than something that was tuned.
+
+model: mobilevit_xs
+display_name: MobileViT-XS
+family: Hybrid
+reference: Mehta & Rastegari (2022), https://doi.org/10.48550/arXiv.2110.02178
+note: |
+  Convolutional and attention blocks alternate within one backbone: each
+  block builds a local representation by convolution, applies a transformer
+  between the unfolded patches, then folds and fuses the result by a further
+  convolution.

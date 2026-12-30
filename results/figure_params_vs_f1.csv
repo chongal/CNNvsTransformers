@@ -1,0 +1,7 @@
+﻿Model,Family,Params (M),Prior rank,Observed rank,F1 weighted mean,F1 weighted SD,Balanced accuracy mean
+DenseNet-121,CNN,6.9507,4,2,0.6660,0.0164,0.3963
+ViT-Tiny/8,Transformer,5.4013,0,3,0.6320,0.0097,0.3296
+RegNetY-400MF,CNN,3.9039,4,4,0.5784,0.0753,0.3764
+PVTv2-B0,Transformer,3.4074,1,6,0.5305,0.0689,0.2810
+MobileViT-XS,Hybrid,1.9337,2,5,0.5592,0.0474,0.3558
+ConvMixer-256/8,CNN,0.7081,3,1,0.6722,0.0317,0.4303

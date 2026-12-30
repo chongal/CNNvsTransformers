@@ -1,0 +1,124 @@
+{
+  "exp": "pretrained",
+  "model": "densenet121_radimagenet",
+  "display_name": "DenseNet-121 (RadImageNet)",
+  "family": "CNN",
+  "input_mode": "C_roicrop",
+  "unit": "seed1004",
+  "seed": 1004,
+  "params": 6950659,
+  "hyperparameters": {
+    "epochs": 300,
+    "warmup_epochs": 5,
+    "lr": 0.0001942421040899386,
+    "weight_decay": 0.01,
+    "min_lr_factor": 0.01,
+    "label_smoothing": 0.0,
+    "grad_clip": 1.0,
+    "batch_size": 32,
+    "amp": false,
+    "imbalance": "sampler",
+    "checkpoint": "final",
+    "min_progress_epoch": 0,
+    "min_progress_ratio": 0.9,
+    "augmentation": {
+      "rotate_deg": 10.0,
+      "translate_frac": 0.05,
+      "scale_range": [
+        0.9,
+        1.1
+      ],
+      "intensity_scale": 0.1,
+      "intensity_shift": 0.1,
+      "noise_std": 0.02,
+      "erase_prob": 0.0,
+      "erase_frac": 0.1
+    },
+    "train_augment": true,
+    "img_size": 128,
+    "split_seed": 0,
+    "backbone_lr_factor": 0.1
+  },
+  "tuned_hparams": {
+    "lr": 0.0001942421040899386,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.0,
+    "warmup_epochs": 5,
+    "erase_prob": 0.0,
+    "imbalance": "sampler",
+    "backbone_lr_factor": 0.1,
+    "tuned_from": "densenet121",
+    "amp": false
+  },
+  "run_config": {
+    "epochs": 300,
+    "warmup_epochs": 5,
+    "lr": 0.0001942421040899386,
+    "weight_decay": 0.01,
+    "min_lr_factor": 0.01,
+    "label_smoothing": 0.0,
+    "grad_clip": 1.0,
+    "use_class_weights": false,
+    "amp": false,
+    "checkpoint": "final",
+    "min_progress_epoch": 0,
+    "min_progress_ratio": 0.9,
+    "backbone_lr_factor": 0.1,
+    "head_prefixes": [
+      "classifier"
+    ],
+    "device": "cuda",
+    "log_every": 0
+  },
+  "imbalance": {
+    "sampler": true,
+    "class_weights": false
+  },
+  "roi_margin": 0.5,
+  "split": {
+    "type": "fixed",
+    "split_seed": 0,
+    "train": {
+      "volumes": 514,
+      "counts": [
+        382,
+        101,
+        31
+      ]
+    },
+    "val": {
+      "volumes": 74,
+      "counts": [
+        55,
+        14,
+        5
+      ]
+    },
+    "test": {
+      "volumes": 148,
+      "counts": [
+        110,
+        29,
+        9
+      ]
+    }
+  },
+  "git": {
+    "commit": "8752fb15b9d099e44c5c1441d81b686097e5eb5a",
+    "branch": "revision-r1",
+    "dirty": true
+  },
+  "versions": {
+    "python": "3.11.0rc2",
+    "torch": "2.5.1+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "timm": "1.0.28",
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.0",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "started": "2026-11-08 11:55:36"
+}

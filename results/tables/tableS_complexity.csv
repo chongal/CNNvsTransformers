@@ -1,0 +1,13 @@
+﻿Model,Family,Parameters (M),GFLOPs (fvcore)
+DenseNet-121,CNN,6.951,0.909667328
+ViT-Tiny/8,Transformer,5.401,1.677931008
+RegNetY-400MF,CNN,3.904,0.131703752
+PVTv2-B0,Transformer,3.407,0.175108864
+MobileViT-XS,Hybrid,1.934,0.23978432
+ConvMixer-256/8,CNN,0.708,0.720110336
+CCT-7/3×1,Transformer,4.737,75.280417536
+CCT-7/3×2,Transformer,4.096,8.149795584
+ViT-Small/8,Transformer,21.42,6.08438784
+DenseNet-201,CNN,18.092,1.391115904
+DenseNet-121 (RadImageNet),CNN,6.951,0.909667328
+ViT-Tiny (ImageNet),Transformer,5.401,1.677931008

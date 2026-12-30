@@ -1,0 +1,26 @@
+{
+  "train": {
+    "volumes": 514,
+    "examinations": 509,
+    "percent": 69.8,
+    "healthy": 382,
+    "partial": 101,
+    "complete": 31
+  },
+  "val": {
+    "volumes": 74,
+    "examinations": 73,
+    "percent": 10.1,
+    "healthy": 55,
+    "partial": 14,
+    "complete": 5
+  },
+  "test": {
+    "volumes": 148,
+    "examinations": 146,
+    "percent": 20.1,
+    "healthy": 110,
+    "partial": 29,
+    "complete": 9
+  }
+}

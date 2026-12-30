@@ -1,0 +1,18 @@
+# PVTv2-B0 -- identification only.
+#
+# This file deliberately contains NO hyperparameters. The whole protocol
+# lives in configs/base.yaml and is shared by all six architectures
+# (Sections 2.6 and 2.9); main.py raises an error if a hyperparameter
+# appears here, so the claim in the manuscript cannot silently stop being
+# true. Architecture-defining choices -- ViT patch size, ConvMixer width,
+# depth, patch size and kernel size -- live in models.py, because they are
+# part of what the architecture is rather than something that was tuned.
+
+model: pvt_v2_b0
+display_name: PVTv2-B0
+family: Transformer
+reference: Wang et al. (2022), https://doi.org/10.1007/s41095-022-0274-8
+note: |
+  Hierarchical transformer that restores several convolutional properties at
+  once: four stages of decreasing resolution, overlapping convolutional
+  tokenisation, and a depthwise convolution inside the feed-forward path.

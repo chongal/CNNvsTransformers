@@ -1,0 +1,7 @@
+﻿Model,Runs,Converged,Mean first-epoch train loss,Mean final-epoch train loss,Ratio
+DenseNet-121,5,5,1.200,0.381,0.318
+ViT-Tiny/8,5,0,1.236,1.195,0.967
+RegNetY-400MF,5,0,1.194,1.179,0.987
+PVTv2-B0,5,0,1.193,1.118,0.937
+MobileViT-XS,5,0,1.191,1.123,0.943
+ConvMixer-256/8,5,5,1.191,0.398,0.334

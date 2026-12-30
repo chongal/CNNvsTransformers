@@ -1,0 +1,19 @@
+# RegNetY-400MF -- identification only.
+#
+# This file deliberately contains NO hyperparameters. The whole protocol
+# lives in configs/base.yaml and is shared by all six architectures
+# (Sections 2.6 and 2.9); main.py raises an error if a hyperparameter
+# appears here, so the claim in the manuscript cannot silently stop being
+# true. Architecture-defining choices -- ViT patch size, ConvMixer width,
+# depth, patch size and kernel size -- live in models.py, because they are
+# part of what the architecture is rather than something that was tuned.
+
+model: regnety_004
+display_name: RegNetY-400MF
+family: CNN
+reference: Radosavovic et al. (2020), https://doi.org/10.1109/CVPR42600.2020.01044
+note: |
+  Drawn from a parameterised design space rather than designed by hand;
+  specified by a ~400 MFLOP budget. The Y variant adds squeeze-and-excitation
+  blocks -- channel attention, not spatial, and the one respect in which the
+  model is not strictly local.

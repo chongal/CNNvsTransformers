@@ -1,0 +1,8 @@
+﻿Model,Selected lr,Passed (acc ≥ 0.99),First step with acc ≥ 0.99,Final loss,Final accuracy,Passed at lr 1e-3 / 3e-4 / 1e-4
+DenseNet-121,0.0003,yes,20,0.0000,1.000,yes / yes / yes
+RegNetY-400MF,0.001,yes,60,0.0000,1.000,yes / yes / yes
+ConvMixer-256/8,0.001,yes,60,0.0000,1.000,yes / yes / yes
+ViT-Tiny/8,0.0003,yes,220,0.0000,1.000,yes / yes / yes
+PVTv2-B0,0.001,yes,20,0.0000,1.000,yes / yes / yes
+MobileViT-XS,0.001,yes,40,0.0000,1.000,yes / yes / yes
+CCT-7/3×2,0.0003,yes,140,0.0000,1.000,yes / yes / yes

@@ -1,0 +1,10 @@
+﻿Model,Family,Macro AUC,AUC injured vs healthy,AUC complete vs rest,Macro F1
+DenseNet-121,CNN,0.840 ± 0.036,0.866 ± 0.032,0.868 ± 0.062,0.553 ± 0.061
+RegNetY-400MF,CNN,0.798 ± 0.047,0.848 ± 0.028,0.788 ± 0.112,0.538 ± 0.071
+ConvMixer-256/8,CNN,0.828 ± 0.034,0.841 ± 0.039,0.879 ± 0.055,0.550 ± 0.059
+ViT-Tiny/8,Attention,0.797 ± 0.032,0.838 ± 0.039,0.867 ± 0.056,0.532 ± 0.057
+PVTv2-B0,Attention,0.800 ± 0.018,0.822 ± 0.027,0.855 ± 0.031,0.511 ± 0.051
+MobileViT-XS,Attention (hybrid),0.797 ± 0.026,0.833 ± 0.032,0.810 ± 0.094,0.579 ± 0.059
+CCT-7/3×2,Attention (reference),0.795 ± 0.026,0.832 ± 0.028,0.809 ± 0.062,0.512 ± 0.062
+CNN − attention (mean difference),–,+0.024,+0.021,+0.001,–
+"p (corrected resampled t-test, Holm)",–,0.441,0.341,0.980,–

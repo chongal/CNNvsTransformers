@@ -1,0 +1,13 @@
+model: vit_tiny_p8
+display_name: ViT-Tiny/8
+selected_trial: 11
+selection: highest validation macro AUC of the final checkpoint (300 epochs, input
+  C_roicrop, seed 1000)
+val_auc_macro: 0.8482326534386031
+hyperparameters:
+  lr: 0.00023502733111603627
+  weight_decay: 0.05
+  label_smoothing: 0.05
+  warmup_epochs: 10
+  erase_prob: 0.0
+  imbalance: sampler

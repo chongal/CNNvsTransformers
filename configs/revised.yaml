@@ -1,0 +1,40 @@
+roi_margin: 0.5
+epochs_final: 300
+checkpoint_rule: final
+imbalance_final: sampler
+ablation_seeds: 3
+tuning_trials: 12
+tuning_seed: 2025
+tuning_run_seed: 1000
+tuning_input: C_roicrop
+search_space:
+  lr:
+    log_uniform:
+    - 0.0001
+    - 0.001
+  weight_decay:
+  - 0.0
+  - 0.01
+  - 0.05
+  label_smoothing:
+  - 0.0
+  - 0.05
+  - 0.1
+  warmup_epochs:
+  - 5
+  - 10
+  - 20
+  erase_prob:
+  - 0.0
+  - 0.25
+  imbalance:
+  - sampler
+  - weights
+  - both
+cv_repeats: 3
+cv_folds: 5
+cv_val_fraction: 0.125
+cv_seed: 0
+best_input: C_roicrop
+n_boot: 2000
+overfit_n: 64

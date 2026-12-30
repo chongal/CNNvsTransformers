@@ -1,0 +1,13 @@
+model,display_name,family,params,params_M,flops,gflops,matmul_share,unsupported_ops,convention
+densenet121,DenseNet-121,CNN,6950659,6.951,909667328,0.909667328,3.3770587394340275e-06,aten::avg_pool2d:3;aten::max_pool2d:1,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+vit_tiny_p8,ViT-Tiny/8,Transformer,5401347,5.401,1677931008,1.677931008,0.9944492783340947,aten::add:25;aten::gelu:12;aten::mul:12;aten::softmax:12,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+regnety_004,RegNetY-400MF,CNN,3903891,3.904,131703752,0.131703752,1.0022493512561434e-05,aten::add:16;aten::mean:16;aten::mul:16;aten::sigmoid:16,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+pvt_v2_b0,PVTv2-B0,Transformer,3407395,3.407,175108864,0.175108864,0.796426707445261,aten::add:16;aten::gelu:8;aten::mean:1;aten::mul:8;aten::softmax:8,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+mobilevit_xs,MobileViT-XS,Hybrid,1933715,1.934,239784320,0.23978432,0.34419892009619313,aten::add:20;aten::mul:24;aten::silu:9;aten::silu_:25;aten::softmax:9,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+convmixer_256_8,ConvMixer-256/8,CNN,708099,0.708,720110336,0.720110336,1.0665032309715383e-06,aten::add:8;aten::gelu:17,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+cct_7_3x1,CCT-7/3×1,Transformer,4736772,4.737,75280417536,75.280417536,0.9984538882778601,aten::add:15;aten::gelu:7;aten::max_pool2d:1;aten::mul:7;aten::softmax:8,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+cct_7_3x2,CCT-7/3×2,Transformer,4096068,4.096,8149795584,8.149795584,0.9223197988863815,aten::add:15;aten::gelu:7;aten::max_pool2d:2;aten::mul:7;aten::softmax:8,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+vit_small_p8,ViT-Small/8,Transformer,21419523,21.42,6084387840,6.08438784,0.996938483132594,aten::add:25;aten::gelu:12;aten::mul:12;aten::softmax:12,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+densenet201,DenseNet-201,CNN,18092419,18.092,1391115904,1.391115904,4.1405608141189075e-06,aten::avg_pool2d:3;aten::max_pool2d:1,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+densenet121_radimagenet,DenseNet-121 (RadImageNet),CNN,6950659,6.951,909667328,0.909667328,3.3770587394340275e-06,aten::avg_pool2d:3;aten::max_pool2d:1,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted
+vit_tiny_in1k,ViT-Tiny (ImageNet),Transformer,5401347,5.401,1677931008,1.677931008,0.9944492783340947,aten::add:25;aten::gelu:12;aten::mul:12;aten::softmax:12,fvcore: one fused multiply-add = one FLOP; elementwise ops not counted

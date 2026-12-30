@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+dataset/
+previews/
+weights/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+paper/
+results/cache/
+results/logs/

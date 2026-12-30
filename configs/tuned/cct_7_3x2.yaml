@@ -1,0 +1,13 @@
+model: cct_7_3x2
+display_name: "CCT-7/3\xD72"
+selected_trial: 5
+selection: highest validation macro AUC of the final checkpoint (300 epochs, input
+  C_roicrop, seed 1000)
+val_auc_macro: 0.8356754039248319
+hyperparameters:
+  lr: 0.0001942421040899386
+  weight_decay: 0.01
+  label_smoothing: 0.0
+  warmup_epochs: 5
+  erase_prob: 0.0
+  imbalance: sampler

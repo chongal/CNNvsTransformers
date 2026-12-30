@@ -1,0 +1,3 @@
+﻿Model,Macro AUC [95% CI],Macro F1,"Sensitivity, complete rupture"
+DenseNet-201,"0.849 [0.780, 0.906]",0.541,0.222
+ViT-Small/8,"0.827 [0.767, 0.882]",0.453,0.111

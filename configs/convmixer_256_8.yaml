@@ -1,0 +1,19 @@
+# ConvMixer-256/8 -- identification only.
+#
+# This file deliberately contains NO hyperparameters. The whole protocol
+# lives in configs/base.yaml and is shared by all six architectures
+# (Sections 2.6 and 2.9); main.py raises an error if a hyperparameter
+# appears here, so the claim in the manuscript cannot silently stop being
+# true. Architecture-defining choices -- ViT patch size, ConvMixer width,
+# depth, patch size and kernel size -- live in models.py, because they are
+# part of what the architecture is rather than something that was tuned.
+
+model: convmixer_256_8
+display_name: ConvMixer-256/8
+family: CNN
+reference: Trockman & Kolter (2022), https://doi.org/10.48550/arXiv.2201.09792
+note: |
+  Patch tokenisation exactly as a vision transformer, but attention replaced
+  by a large depthwise convolution followed by a pointwise convolution, with
+  no downsampling anywhere. Isolates the effect of patch tokenisation from
+  the effect of convolutional mixing (Sections 2.4 and 3.3).

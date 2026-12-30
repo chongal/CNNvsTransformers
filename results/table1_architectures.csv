@@ -1,0 +1,7 @@
+﻿Architecture,Family,Parameters,Built-in structural prior
+DenseNet-121,CNN,6.951M,"Locality, weight sharing, multi-scale hierarchy; dense connectivity for feature reuse"
+ViT-Tiny/8,Transformer,5.401M,None; patch tokenisation with learned positional embeddings
+RegNetY-400MF,CNN,3.904M,"Locality, weight sharing, hierarchy; squeeze-excitation channel attention"
+PVTv2-B0,Transformer,3.407M,"Hierarchy, overlapping tokenisation, depthwise convolution inside the feed-forward path"
+MobileViT-XS,Hybrid,1.934M,Convolutional stem and blocks alternating with attention between patches
+ConvMixer-256/8,CNN,0.708M,"Locality and weight sharing; patch tokenisation, no downsampling"

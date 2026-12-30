@@ -1,0 +1,78 @@
+# The shared protocol -- Table 2 of the manuscript.
+#
+# Identical for all six architectures by design. Per-architecture tuning would
+# reintroduce exactly the confound this study exists to remove: a difference in
+# final performance could then reflect unequal tuning effort rather than the
+# architecture itself. The six files configs/<model>.yaml therefore contain no
+# hyperparameters at all, and main.py raises an error if one appears there.
+
+# ---- input representation (Section 2.2) ----------------------------------- #
+img_size: 128
+in_chans: 1          # one sagittal slice, one channel
+num_classes: 3       # healthy / partially injured / completely ruptured
+
+# Which slice to take: "central" (geometric middle of the volume) or "roi"
+# (centre of the annotated ACL region, roiZ + roiDepth / 2). The annotated
+# region spans only a few slices, so the two rules do not generally agree and
+# "central" can miss the ligament entirely. Run inspect_data.py to measure how
+# often that happens, and state the rule actually used in Section 2.2.
+slice_mode: central
+
+# ---- optimisation (Table 2) ----------------------------------------------- #
+epochs: 100
+warmup_epochs: 10    # linear, applied to every model, not only the transformers
+lr: 3.0e-4           # AdamW, betas (0.9, 0.999)
+weight_decay: 0.05   # excluded for biases, norms, pos_embed and cls_token
+min_lr_factor: 0.01  # cosine decay ends at 1 % of the base rate
+label_smoothing: 0.05
+grad_clip: 1.0       # global norm
+batch_size: 32
+drop_rate: 0.0
+
+use_class_weights: true   # inverse frequency, normalised to unit mean
+balanced_sampler: false   # was true; keep ONLY class weights, not both. Using
+                          # the sampler AND the weights corrects the imbalance
+                          # twice (~12x oversampling x ~12x loss weight), which
+                          # pushed models off the majority class entirely
+                          # (RegNetY: 0 healthy predictions). Pick one.
+monitor: f1_weighted      # was f1_macro; macro-F1 on a val set with ~4 complete
+                          # cases is very noisy and destabilises checkpoint
+                          # selection. Use balanced_accuracy for equal-class
+                          # selection instead.
+early_stop_patience: 0    # 0 = no plateau-based early stopping
+min_progress_epoch: 20    # abort a run if train loss has not started falling by
+                          # this epoch (0 disables). Kills dead ViT/RegNetY runs
+                          # early without touching runs that actually learn.
+min_progress_ratio: 0.9   # "learning" = train loss <= ratio x first-epoch loss
+amp: true                 # mixed precision
+
+# ---- protocol (Section 2.5) ----------------------------------------------- #
+# One fixed 70 / 10 / 20 partition, five runs per architecture differing only
+# in initialisation, batch order and augmentation sampling. Run k uses seed
+# seed_base + k, i.e. seeds 1000-1004. NOT cross-validation: see Section 2.5
+# for why, and "python main.py --protocol cv" for the confirmation experiment.
+runs: 5
+seed_base: 1000
+split_seed: 0        # the partition itself; independent of the run seeds
+
+# ---- reproducibility (Section 2.9) ---------------------------------------- #
+deterministic: true
+num_workers: 0       # every preprocessed slice is held in memory by
+                     # data.SliceStore, so worker processes would only add
+                     # overhead and non-determinism; raise it only if the
+                     # dataset stops fitting in RAM
+log_every: 20        # 0 = silent between epochs
+
+# ---- augmentation (Section 2.3) ------------------------------------------- #
+# Mild and anatomically motivated. No horizontal or vertical flip: in the
+# sagittal plane a flip reverses the anterior-posterior or superior-inferior
+# axis, which is anatomically invalid.
+augmentation:
+  rotate_deg: 10.0        # +/- degrees
+  translate_frac: 0.05    # +/- fraction of the image side
+  scale_range: [0.9, 1.1] # isotropic
+  intensity_scale: 0.10   # +/- multiplicative contrast jitter
+  intensity_shift: 0.10   # +/- additive brightness jitter
+  noise_std: 0.02         # additive Gaussian, normalised units
+  erase_prob: 0.25
+  erase_frac: 0.10        # side of the erased square, as a fraction of the side

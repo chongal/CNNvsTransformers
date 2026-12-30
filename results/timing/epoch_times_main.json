@@ -1,0 +1,50 @@
+{
+  "densenet121": {
+    "sec_per_epoch": 1.8571978410085042,
+    "peak_mem_gb": 0.902191616,
+    "steps_per_epoch": 17,
+    "total_s": 5.638995409011841
+  },
+  "regnety_004": {
+    "sec_per_epoch": 1.0690792401631672,
+    "peak_mem_gb": 0.325744128,
+    "steps_per_epoch": 17,
+    "total_s": 3.2220914363861084
+  },
+  "convmixer_256_8": {
+    "sec_per_epoch": 2.5365147590637207,
+    "peak_mem_gb": 0.911205376,
+    "steps_per_epoch": 17,
+    "total_s": 7.614926099777222
+  },
+  "vit_tiny_p8": {
+    "sec_per_epoch": 1.1682666142781575,
+    "peak_mem_gb": 0.87986432,
+    "steps_per_epoch": 17,
+    "total_s": 3.517587900161743
+  },
+  "pvt_v2_b0": {
+    "sec_per_epoch": 0.9507628281911215,
+    "peak_mem_gb": 0.393839104,
+    "steps_per_epoch": 17,
+    "total_s": 2.8605990409851074
+  },
+  "mobilevit_xs": {
+    "sec_per_epoch": 1.3097694714864094,
+    "peak_mem_gb": 0.691218944,
+    "steps_per_epoch": 17,
+    "total_s": 3.9361684322357178
+  },
+  "vit_small_p8": {
+    "sec_per_epoch": 2.5346690018971763,
+    "peak_mem_gb": 2.020955136,
+    "steps_per_epoch": 17,
+    "total_s": 7.630936145782471
+  },
+  "densenet201": {
+    "sec_per_epoch": 2.930140495300293,
+    "peak_mem_gb": 1.587459072,
+    "steps_per_epoch": 17,
+    "total_s": 8.847882747650146
+  }
+}

@@ -1,0 +1,19 @@
+# DenseNet-121 -- identification only.
+#
+# This file deliberately contains NO hyperparameters. The whole protocol
+# lives in configs/base.yaml and is shared by all six architectures
+# (Sections 2.6 and 2.9); main.py raises an error if a hyperparameter
+# appears here, so the claim in the manuscript cannot silently stop being
+# true. Architecture-defining choices -- ViT patch size, ConvMixer width,
+# depth, patch size and kernel size -- live in models.py, because they are
+# part of what the architecture is rather than something that was tuned.
+
+model: densenet121
+display_name: DenseNet-121
+family: CNN
+reference: Huang et al. (2017), https://doi.org/10.1109/CVPR.2017.243
+note: |
+  Dense blocks: every layer receives the concatenated feature maps of all
+  preceding layers, so each layer can be narrow and gradients reach early
+  layers along short paths. Reference point at the upper end of the
+  parameter range considered here.

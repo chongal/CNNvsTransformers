@@ -1,0 +1,10 @@
+﻿Model,Initialisation,Macro AUC [95% CI],Macro F1,"Sensitivity, complete rupture","Sensitivity, complete (mean ± SD over seeds)"
+DenseNet-121,"Random (from scratch, tuned)","0.855 [0.798, 0.904]",0.510,0.111,0.133 ± 0.093
+RegNetY-400MF,"Random (from scratch, tuned)","0.774 [0.695, 0.852]",0.503,0.111,0.089 ± 0.050
+ConvMixer-256/8,"Random (from scratch, tuned)","0.849 [0.785, 0.905]",0.548,0.222,0.222 ± 0.111
+ViT-Tiny/8,"Random (from scratch, tuned)","0.802 [0.737, 0.863]",0.424,0.000,0.178 ± 0.149
+PVTv2-B0,"Random (from scratch, tuned)","0.836 [0.776, 0.893]",0.561,0.222,0.200 ± 0.093
+MobileViT-XS,"Random (from scratch, tuned)","0.835 [0.762, 0.900]",0.458,0.000,0.178 ± 0.061
+CCT-7/3×2,"Random (from scratch, tuned)","0.876 [0.830, 0.919]",0.540,0.222,0.244 ± 0.093
+DenseNet-121 (RadImageNet),RadImageNet,"0.842 [0.784, 0.896]",0.595,0.444,0.378 ± 0.099
+ViT-Tiny (ImageNet),ImageNet-21k → 1k,"0.866 [0.800, 0.923]",0.534,0.333,0.356 ± 0.050
